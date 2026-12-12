@@ -1,0 +1,31 @@
+--- a/cmd/cameras/cameras.go
++++ b/cmd/cameras/cameras.go
+@@ -261,7 +261,7 @@
+ 				for _, device := range room.DeviceList {
+ 					fmt.Printf("  [discovery]     %s (%s)\n", device.DeviceName, device.Category)
+ 					// Check if device is a camera (sp = smart camera, dghsxj = another camera type)
+-					if (device.Category == "sp" || device.Category == "dghsxj") && !containsDevice(devices, device.DeviceId) {
++					if (device.Category == "sp" || device.Category == "dghsxj" || device.Category == "ckmkzq") && !containsDevice(devices, device.DeviceId) {
+ 						devices = append(devices, device)
+ 					}
+ 				}
+@@ -283,7 +283,7 @@
+ 			for _, device := range sharedHome.DeviceInfoList {
+ 				fmt.Printf("  [discovery]   shared: %s (%s)\n", device.DeviceName, device.Category)
+ 				// Check if device is a camera (sp = smart camera, dghsxj = another camera type)
+-				if (device.Category == "sp" || device.Category == "dghsxj") && !containsDevice(devices, device.DeviceId) {
++				if (device.Category == "sp" || device.Category == "dghsxj" || device.Category == "ckmkzq") && !containsDevice(devices, device.DeviceId) {
+ 					devices = append(devices, device)
+ 				}
+ 			}
+--- a/pkg/core/log.go
++++ b/pkg/core/log.go
+@@ -36,7 +36,7 @@
+ 	writer = console
+ 	writer = zerolog.MultiLevelWriter(writer, MemoryLog)
+ 
+-	lvl, _ := zerolog.ParseLevel("trace")
++	lvl, _ := zerolog.ParseLevel("info")
+ 	Logger = zerolog.New(writer).Level(lvl)
+ 
+ 	zerolog.TimeFieldFormat = zerolog.TimeFormatUnixMs

@@ -1,0 +1,13 @@
+--- a/pkg/rtsp/forwarder.go
++++ b/pkg/rtsp/forwarder.go
+@@ -273,6 +273,10 @@
+ 		core.Logger.Error().Err(err).Msg("Error marshaling video RTP packet")
+ 		return
+ 	}
+ 
++	// RTSP SDP advertises video payload type 96, independent of WebRTC's
++	// negotiated type. Rewrite only the serialized PT bits; retain the marker.
++	data[1] = (data[1] & 0x80) | 96
++
+ 	// Forward to all clients
+ 	for sessionID, client := range rf.clients {

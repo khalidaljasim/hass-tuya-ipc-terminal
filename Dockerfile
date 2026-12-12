@@ -20,9 +20,18 @@ RUN git clone https://github.com/seydx/tuya-ipc-terminal.git . \
 COPY patches/enable-speaker.patch /tmp/enable-speaker.patch
 COPY patches/password-non-tty.patch /tmp/password-non-tty.patch
 COPY patches/discovery-diagnostics.patch /tmp/discovery-diagnostics.patch
+COPY patches/garage-discovery-safe-logging.patch /tmp/garage-discovery-safe-logging.patch
+COPY patches/rtp-payload-type.patch /tmp/rtp-payload-type.patch
+COPY patches/startup-lifecycle.patch /tmp/startup-lifecycle.patch
+COPY tests/rtp_payload_test.go /src/pkg/rtsp/forwarder_payload_test.go
+COPY tests/startup_lifecycle_test.go /src/pkg/rtsp/startup_lifecycle_test.go
 RUN git apply /tmp/enable-speaker.patch \
     && git apply /tmp/password-non-tty.patch \
     && git apply /tmp/discovery-diagnostics.patch \
+    && git apply /tmp/garage-discovery-safe-logging.patch \
+    && git apply /tmp/rtp-payload-type.patch \
+    && git apply /tmp/startup-lifecycle.patch \
+    && CGO_ENABLED=0 go test ./pkg/rtsp ./pkg/utils -count=10 -timeout=90s \
     && CGO_ENABLED=0 go build -o /out/tuya-ipc-terminal .
 
 # --- Runtime stage ---------------------------------------------------------

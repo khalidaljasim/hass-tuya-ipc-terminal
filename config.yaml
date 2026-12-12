@@ -1,10 +1,10 @@
 name: Tuya IPC Terminal
-version: "1.0.7"
+version: "1.0.7-local.2"
 slug: tuya_ipc_terminal
 description: >-
   Local RTSP bridge with two-way audio for Tuya and Energizer Connect cameras
   and doorbells. Thin wrapper around seydx/tuya-ipc-terminal.
-url: https://github.com/MJP-76/hass-tuya-ipc-terminal
+url: https://github.com/khalidaljasim/hass-tuya-ipc-terminal
 arch:
   - amd64
   - aarch64
